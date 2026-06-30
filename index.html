@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hrishi 🤝 Yash | Best Friends Forever</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap');
+        
+        :root {
+            --neon-blue: #00f0ff;
+            --neon-purple: #c026d3;
+        }
+        
+        * {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        body {
+            font-family: 'Poppins', system-ui, sans-serif;
+        }
+        
+        .heading-font {
+            font-family: 'Playfair Display', sans-serif;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .neon-text {
+            text-shadow: 
+                0 0 10px var(--neon-blue),
+                0 0 20px var(--neon-blue),
+                0 0 40px var(--neon-purple);
+        }
+
+        .section {
+            scroll-margin-top: 80px;
+        }
+
+        .floating {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-25px); }
+        }
+
+        .card-3d {
+            transition: transform 0.6s;
+        }
+        
+        .card-3d:hover {
+            transform: perspective(1000px) rotateX(10deg) rotateY(10deg) scale(1.05);
+        }
+
+        .timeline-line {
+            background: linear-gradient(to bottom, #00f0ff, #c026d3);
+        }
+
+        .cursor-glow {
+            position: fixed;
+            width: 30px;
+            height: 30px;
+            border: 2px solid rgba(0, 240, 255, 0.6);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            mix-blend-mode: difference;
+            display: none;
+        }
+
+        .star {
+            position: absolute;
+            color: #fff;
+            text-shadow: 0 0 15px #fff;
+            animation: twinkle 4s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-[#0a0a1f] text-white overflow-x-hidden">
+    <!-- PASSWORD SCREEN -->
+    <div id="password-screen" class="fixed inset-0 bg-[#0a0a1f] z-[9999] flex items-center justify-center">
+        <div class="glass p-10 rounded-3xl max-w-md w-full text-center border border-cyan-400/30">
+            <div class="mb-8">
+                <i class="fa-solid fa-lock text-6xl text-cyan-400 neon-text"></i>
+            </div>
+            <h1 class="text-4xl heading-font mb-2 neon-text">For Yash Only 💙</h1>
+            <p class="text-gray-400 mb-8">"True friendship is a rare gift"</p>
+            
+            <input id="password-input" 
+                   type="password" 
+                   placeholder="Enter the secret code..."
+                   class="w-full bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-center text-lg focus:outline-none focus:border-cyan-400 mb-6">
+            
+            <button onclick="checkPassword()" 
+                    class="w-full bg-gradient-to-r from-cyan-400 to-purple-500 hover:from-cyan-500 hover:to-purple-600 py-4 rounded-2xl font-semibold text-xl tracking-wider">
+                UNLOCK OUR STORY
+            </button>
+            
+            <p id="password-hint" class="text-xs text-gray-500 mt-6">Hint: Your name + heart</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content" class="hidden">
+        <!-- NAV -->
+        <nav class="fixed top-0 left-0 right-0 z-50 glass border-b border-white/10">
+            <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 bg-gradient-to-br from-cyan-400 to-purple-500 rounded-2xl flex items-center justify-center text-xl">🤝</div>
+                    <div>
+                        <span class="font-bold text-xl">Hrishi</span>
+                        <span class="text-cyan-400"> &amp; </span>
+                        <span class="font-bold text-xl">Yash</span>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex items-center gap-8 text-sm uppercase tracking-widest">
+                    <a href="#journey" class="hover:text-cyan-400">Journey</a>
+                    <a href="#gallery" class="hover:text-cyan-400">Memories</a>
+                    <a href="#reasons" class="hover:text-cyan-400">Why You</a>
+                    <a href="#letter" class="hover:text-cyan-400">Letter</a>
+                    <a href="#gifts" class="hover:text-cyan-400">Gifts</a>
+                    <a href="#fun" class="hover:text-cyan-400">Fun Zone</a>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleMusic()" id="music-btn"
+                            class="w-10 h-10 glass rounded-2xl flex items-center justify-center text-xl hover:scale-110">
+                        <i class="fa-solid fa-music"></i>
+                    </button>
+                    <button onclick="celebrate()" 
+                            class="px-6 py-3 bg-gradient-to-r from-cyan-400 to-purple-500 rounded-3xl font-medium flex items-center gap-2 hover:scale-105">
+                        <i class="fa-solid fa-party-horn"></i>
+                        <span>Celebrate</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO / WELCOME -->
+        <section class="min-h-screen flex items-center justify-center relative overflow-hidden">
+            <!-- Background Elements -->
+            <div id="stars-container" class="absolute inset-0"></div>
+            
+            <div class="absolute inset-0 bg-gradient-to-br from-purple-900/30 via-transparent to-cyan-900/30"></div>
+            
+            <div class="max-w-5xl mx-auto text-center px-6 relative z-10">
+                <div class="inline-flex items-center gap-2 bg-white/10 px-6 py-2 rounded-full mb-6 border border-white/20">
+                    <span class="text-2xl">💙</span>
+                    <span class="uppercase tracking-[4px] text-sm font-medium">Friendship Day 2026</span>
+                </div>
+                
+                <h1 id="main-heading" 
+                    class="heading-font text-7xl md:text-8xl leading-none mb-6 neon-text">
+                    Hrishi <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 to-purple-400">🤝</span> Yash
+                </h1>
+                
+                <p id="typing-text" 
+                   class="text-2xl md:text-3xl text-cyan-100 max-w-2xl mx-auto min-h-[80px]">
+                </p>
+                
+                <div class="mt-16 flex justify-center gap-6">
+                    <button onclick="document.getElementById('journey').scrollIntoView({behavior:'smooth'})"
+                            class="px-10 py-5 rounded-3xl border border-white/30 hover:border-cyan-400 text-lg font-medium">
+                        Our Story
+                    </button>
+                    <button onclick="celebrate()"
+                            class="px-10 py-5 bg-white text-black rounded-3xl text-lg font-semibold flex items-center gap-3 hover:scale-110">
+                        <i class="fa-solid fa-heart"></i>
+                        Celebrate Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scroll Indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center">
+                <div class="text-xs tracking-widest mb-2 opacity-60">SCROLL TO BEGIN</div>
+                <i class="fa-solid fa-chevron-down animate-bounce text-3xl"></i>
+            </div>
+
+            <!-- Floating Emojis -->
+            <div class="absolute top-20 left-10 text-5xl floating" style="animation-delay: 0s;">🤝</div>
+            <div class="absolute top-40 right-20 text-5xl floating" style="animation-delay: 2s;">💙</div>
+            <div class="absolute bottom-40 left-1/4 text-5xl floating" style="animation-delay: 1.5s;">✨</div>
+        </section>
+
+        <!-- JOURNEY TIMELINE -->
+        <section id="journey" class="section py-24 relative">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-5xl heading-font text-center mb-16 neon-text">Our Friendship Journey</h2>
+                
+                <div class="relative">
+                    <!-- Line -->
+                    <div class="absolute left-1/2 top-0 bottom-0 w-1 timeline-line hidden md:block"></div>
+                    
+                    <div class="grid md:grid-cols-2 gap-12 relative">
+                        <!-- Timeline items -->
+                        <div class="md:text-right md:pr-12">
+                            <div class="glass p-8 rounded-3xl card-3d">
+                                <div class="text-cyan-400 text-4xl mb-4">📅</div>
+                                <h3 class="text-2xl font-semibold mb-2">First Meeting</h3>
+                                <p class="text-gray-300">The day we crossed paths and instantly knew we'd be trouble together.</p>
+                                <div class="text-xs text-cyan-400 mt-6">2022</div>
+                            </div>
+                        </div>
+                        <div class="md:pl-12"></div>
+
+                        <div class="md:pl-12">
+                            <div class="glass p-8 rounded-3xl card-3d">
+                                <div class="text-purple-400 text-4xl mb-4">💬</div>
+                                <h3 class="text-2xl font-semibold mb-2">First Conversation</h3>
+                                <p class="text-gray-300">We talked for hours about everything and nothing. Time flew.</p>
+                                <div class="text-xs text-purple-400 mt-6">2022</div>
+                            </div>
+                        </div>
+                        <div class="md:text-right md:pr-12"></div>
+
+                        <div class="md:text-right md:pr-12">
+                            <div class="glass p-8 rounded-3xl card-3d">
+                                <div class="text-cyan-400 text-4xl mb-4">😂</div>
+                                <h3 class="text-2xl font-semibold mb-2">Funny Moments</h3>
+                                <p class="text-gray-300">Countless inside jokes, failed attempts, and uncontrollable laughter.</p>
+                                <div class="text-xs text-cyan-400 mt-6">2023-2025</div>
+                            </div>
+                        </div>
+                        <div class="md:pl-12"></div>
+
+                        <div class="md:pl-12">
+                            <div class="glass p-8 rounded-3xl card-3d">
+                                <div class="text-purple-400 text-4xl mb-4">🏞️</div>
+                                <h3 class="text-2xl font-semibold mb-2">Adventures Together</h3>
+                                <p class="text-gray-300">From late night drives to spontaneous trips — every moment was epic.</p>
+                                <div class="text-xs text-purple-400 mt-6">Ongoing</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PHOTO GALLERY -->
+        <section id="gallery" class="section py-20 bg-black/40">
+            <div class="max-w-7xl mx-auto px-6">
+                <h2 class="text-5xl heading-font text-center mb-12 neon-text">Captured Moments</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4" id="photo-grid">
+                    <!-- JS populated -->
+                </div>
+            </div>
+        </section>
+
+        <!-- REASONS -->
+        <section id="reasons" class="section py-24">
+            <div class="max-w-4xl mx-auto px-6">
+                <h2 class="text-5xl heading-font text-center mb-4 neon-text">100 Reasons You're My Best Friend</h2>
+                <p class="text-center text-cyan-300 mb-12">Swipe through or hit random</p>
+                
+                <div class="glass rounded-3xl p-10 text-center min-h-[300px] flex flex-col items-center justify-center relative">
+                    <div id="reason-text" class="text-2xl md:text-3xl leading-relaxed min-h-[180px] flex items-center">
+                        Click "Next" to begin...
+                    </div>
+                    
+                    <div class="flex gap-4 mt-12">
+                        <button onclick="prevReason()" 
+                                class="w-14 h-14 glass rounded-2xl flex items-center justify-center text-2xl hover:scale-110">←</button>
+                        <button onclick="randomReason()" 
+                                class="px-8 py-4 bg-gradient-to-r from-purple-500 to-cyan-400 rounded-3xl font-medium">Random</button>
+                        <button onclick="nextReason()" 
+                                class="w-14 h-14 glass rounded-2xl flex items-center justify-center text-2xl hover:scale-110">→</button>
+                    </div>
+                    
+                    <div class="absolute bottom-6 w-48 h-1.5 bg-white/10 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full w-1/5 bg-gradient-to-r from-cyan-400 to-purple-500"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FRIENDSHIP LETTER -->
+        <section id="letter" class="section py-24 bg-gradient-to-b from-transparent via-purple-900/10 to-transparent">
+            <div class="max-w-3xl mx-auto px-6">
+                <h2 class="text-5xl heading-font text-center mb-16 neon-text">My Letter To You</h2>
+                
+                <div class="glass p-12 md:p-16 rounded-3xl leading-relaxed text-lg">
+                    <p class="mb-8">Dear Yash,</p>
+                    <p class="mb-6">From the moment we became friends, my life became brighter, funnier, and infinitely better. You’ve been there through every high and every low. You make ordinary days extraordinary.</p>
+                    <p class="mb-6">Thank you for the laughter, the support, the crazy ideas, and the quiet understanding. You’re more than a best friend — you’re family.</p>
+                    <p class="mb-10">I promise to always have your back, no matter what life throws at us.</p>
+                    <p class="text-right">Forever your brother,<br><span class="text-cyan-400">Hrishi</span></p>
+                </div>
+                
+                <div class="flex justify-center mt-8">
+                    <button onclick="downloadLetter()" 
+                            class="flex items-center gap-3 px-8 py-4 glass rounded-3xl">
+                        <i class="fa-solid fa-download"></i>
+                        <span>Download Letter</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIRTUAL GIFTS -->
+        <section id="gifts" class="section py-24">
+            <div class="max-w-6xl mx-auto px-6">
+                <h2 class="text-5xl heading-font text-center mb-16 neon-text">Virtual Gifts For You</h2>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8" id="gifts-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FUN ZONE -->
+        <section id="fun" class="section py-24 bg-black/40">
+            <div class="max-w-5xl mx-auto px-6">
+                <h2 class="text-5xl heading-font text-center mb-16 neon-text">Fun Zone 🎮</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Quiz -->
+                    <div onclick="startQuiz()" class="glass rounded-3xl p-8 cursor-pointer hover:scale-105 text-center">
+                        <div class="text-6xl mb-6">🧠</div>
+                        <h3 class="text-2xl font-semibold">Friendship Quiz</h3>
+                        <p class="text-gray-400">How well do you know me?</p>
+                    </div>
+                    
+                    <!-- Rock Paper Scissors -->
+                    <div onclick="playRPS()" class="glass rounded-3xl p-8 cursor-pointer hover:scale-105 text-center">
+                        <div class="text-6xl mb-6">✊✋✌️</div>
+                        <h3 class="text-2xl font-semibold">Rock Paper Scissors</h3>
+                    </div>
+                    
+                    <!-- Tic Tac Toe -->
+                    <div onclick="alert('Tic Tac Toe coming soon! 🎉')" class="glass rounded-3xl p-8 cursor-pointer hover:scale-105 text-center">
+                        <div class="text-6xl mb-6">⭕❌</div>
+                        <h3 class="text-2xl font-semibold">Tic Tac Toe</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOREVER FRIENDS -->
+        <section class="py-32 text-center relative overflow-hidden">
+            <div class="max-w-4xl mx-auto px-6">
+                <h2 class="text-6xl md:text-7xl heading-font leading-none mb-10 neon-text">
+                    No matter where life takes us...<br>
+                    <span class="block text-transparent bg-clip-text bg-gradient-to-r from-cyan-300 via-purple-400 to-cyan-300">Hrishi &amp; Yash</span>
+                    <span class="block text-5xl mt-4">will always remain</span>
+                    <span class="block text-6xl text-cyan-400 mt-6">BEST FRIENDS FOREVER 💙</span>
+                </h2>
+                
+                <button onclick="celebrate()" 
+                        class="mt-12 px-12 py-6 text-2xl font-bold bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 rounded-full hover:scale-110 shadow-2xl shadow-purple-500/50">
+                    FOREVER 🤝
+                </button>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-12 border-t border-white/10 text-center">
+            <p class="text-gray-400">Made with Endless Friendship ❤️</p>
+            <p class="text-xs text-gray-500 mt-2">Dedicated to my Best Friend Yash • 2026</p>
+        </footer>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="bg-music" loop>
+        <source src="https://assets.mixkit.co/music/preview/2573/2573.wav" type="audio/wav">
+    </audio>
+
+    <!-- CURSOR GLOW -->
+    <div id="cursor-glow" class="cursor-glow hidden md:block"></div>
+
+    <script>
+        // Tailwind script
+        function initTailwind() {
+            // Already included via CDN
+        }
+
+        // Password
+        function checkPassword() {
+            const input = document.getElementById('password-input').value.trim();
+            if (input === "Yash💙" || input.toLowerCase() === "yash") {
+                document.getElementById('password-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('password-screen').classList.add('hidden');
+                    document.getElementById('main-content').classList.remove('hidden');
+                    startExperience();
+                }, 800);
+            } else {
+                const hint = document.getElementById('password-hint');
+                hint.textContent = "Wrong code! Try again 💙";
+                hint.style.color = "#f43f5e";
+                setTimeout(() => hint.style.color = "#6b7280", 2000);
+            }
+        }
+
+        // Typing effect
+        function typeWriter() {
+            const text = "Some friends become family, and you are one of them.";
+            let i = 0;
+            const el = document.getElementById('typing-text');
+            el.innerHTML = '';
+            
+            function type() {
+                if (i < text.length) {
+                    el.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            type();
+        }
+
+        // Stars
+        function createStars() {
+            const container = document.getElementById('stars-container');
+            for (let i = 0; i < 80; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.innerHTML = ['✦','✧','⭐','💫'][Math.floor(Math.random()*4)];
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.fontSize = Math.random() * 18 + 12 + 'px';
+                star.style.animationDelay = Math.random() * 4 + 's';
+                container.appendChild(star);
+            }
+        }
+
+        // Confetti
+        function launchConfetti() {
+            confetti({
+                particleCount: 200,
+                spread: 70,
+                origin: { y: 0.6 }
+            });
+        }
+
+        function celebrate() {
+            launchConfetti();
+            setTimeout(launchConfetti, 300);
+            setTimeout(launchConfetti, 600);
+            
+            const audio = document.getElementById('bg-music');
+            if (audio.paused) audio.play();
+        }
+
+        // Music
+        let musicPlaying = false;
+        function toggleMusic() {
+            const audio = document.getElementById('bg-music');
+            if (musicPlaying) {
+                audio.pause();
+            } else {
+                audio.play();
+            }
+            musicPlaying = !musicPlaying;
+        }
+
+        // Reasons
+        const reasons = [
+            "You always make me laugh even on my worst days.",
+            "You understand my sarcasm better than anyone.",
+            "We've created memories that I'll cherish forever.",
+            "You push me to be a better person.",
+            "Your playlists are fire 🔥",
+            "Late night talks with you never get boring.",
+            "You have my back no matter what.",
+            "You're the only one who can tolerate my bad jokes.",
+            "Our adventures are legendary.",
+            "You feel like home."
+        ];
+
+        let currentReason = 0;
+
+        function showReason() {
+            document.getElementById('reason-text').textContent = reasons[currentReason];
+            const progress = ((currentReason + 1) / reasons.length) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+        }
+
+        function nextReason() {
+            currentReason = (currentReason + 1) % reasons.length;
+            showReason();
+        }
+
+        function prevReason() {
+            currentReason = (currentReason - 1 + reasons.length) % reasons.length;
+            showReason();
+        }
+
+        function randomReason() {
+            currentReason = Math.floor(Math.random() * reasons.length);
+            showReason();
+            launchConfetti();
+        }
+
+        // Fake photos
+        function createGallery() {
+            const grid = document.getElementById('photo-grid');
+            const placeholders = [
+                'https://picsum.photos/id/1015/600/600',
+                'https://picsum.photos/id/237/600/600',
+                'https://picsum.photos/id/201/600/600',
+                'https://picsum.photos/id/133/600/600',
+                'https://picsum.photos/id/180/600/600',
+                'https://picsum.photos/id/251/600/600',
+                'https://picsum.photos/id/312/600/600',
+                'https://picsum.photos/id/342/600/600'
+            ];
+            
+            placeholders.forEach(src => {
+                const div = document.createElement('div');
+                div.className = 'aspect-square overflow-hidden rounded-3xl cursor-pointer relative group';
+                div.innerHTML = `
+                    <img src="${src}" class="w-full h-full object-cover group-hover:scale-110">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 flex items-end p-6">
+                        <p class="text-sm">Our memory ✨</p>
+                    </div>
+                `;
+                div.onclick = () => {
+                    alert("Beautiful memory captured! 💙 (Imagine a real photo here)");
+                };
+                grid.appendChild(div);
+            });
+        }
+
+        // Gifts
+        function createGifts() {
+            const gifts = [
+                {emoji: "🎧", name: "Premium Headphones"},
+                {emoji: "🍕", name: "Unlimited Pizza"},
+                {emoji: "🎮", name: "Gaming Console"},
+                {emoji: "🏆", name: "Best Friend Trophy"}
+            ];
+            
+            const container = document.getElementById('gifts-grid');
+            gifts.forEach(gift => {
+                const div = document.createElement('div');
+                div.className = 'glass rounded-3xl p-8 text-center hover:scale-110 cursor-pointer';
+                div.innerHTML = `
+                    <div class="text-7xl mb-6">${gift.emoji}</div>
+                    <h4 class="font-semibold text-xl">${gift.name}</h4>
+                    <p class="text-cyan-300 text-sm mt-2">Click to unwrap</p>
+                `;
+                div.onclick = () => {
+                    alert(`You gave Yash ${gift.name}! 🎁 He loved it.`);
+                    launchConfetti();
+                };
+                container.appendChild(div);
+            });
+        }
+
+        // Download letter
+        function downloadLetter() {
+            const text = `Dear Yash,\n\nFrom the moment we became friends... (full heartfelt letter)\n\nForever,\nHrishi`;
+            const blob = new Blob([text], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Letter_to_Yash.txt';
+            a.click();
+        }
+
+        // Simple Quiz
+        function startQuiz() {
+            const q = prompt("What is my favorite color? (according to you)");
+            if (q && q.toLowerCase().includes("blue")) {
+                alert("Correct! You really know me 💙");
+            } else {
+                alert("Close! It's probably blue because of our theme ❤️");
+            }
+        }
+
+        function playRPS() {
+            const choices = ['rock', 'paper', 'scissors'];
+            const user = prompt("Choose: rock, paper or scissors");
+            if (!user) return;
+            
+            const comp = choices[Math.floor(Math.random()*3)];
+            alert(`You chose ${user}\nI chose ${comp}\n\nBest friends always win together! 🤝`);
+        }
+
+        function startExperience() {
+            typeWriter();
+            createStars();
+            createGallery();
+            createGifts();
+            showReason();
+            
+            // Cursor glow
+            const cursor = document.getElementById('cursor-glow');
+            if (window.innerWidth > 768) {
+                cursor.style.display = 'block';
+                document.addEventListener('mousemove', (e) => {
+                    cursor.style.left = e.clientX + 'px';
+                    cursor.style.top = e.clientY + 'px';
+                });
+            }
+            
+            // Keyboard support for password
+            document.getElementById('password-input').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') checkPassword();
+            });
+            
+            // Auto play music hint
+            setTimeout(() => {
+                if (confirm("Want some chill background music?")) {
+                    document.getElementById('bg-music').play();
+                    musicPlaying = true;
+                }
+            }, 2500);
+            
+            // Fireworks every 8 seconds on celebrate page
+            setInterval(() => {
+                if (Math.random() > 0.6) launchConfetti();
+            }, 8000);
+        }
+
+        // Initialize everything
+        window.onload = function() {
+            // Make sure password is focused
+            setTimeout(() => {
+                document.getElementById('password-input').focus();
+            }, 600);
+        };
+    </script>
+</body>
+</html>
